@@ -2,8 +2,18 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+
+const navLinks = [
+  { href: '#work', label: 'Work' },
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#contact', label: 'Contact' },
+];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [skillFilter, setSkillFilter] = useState('');
   const [askInput, setAskInput] = useState('');
   const [modalText, setModalText] = useState<string | null>(null);
@@ -67,36 +77,15 @@ export default function Home() {
             RAHUL CHAUDHARY
           </a>
           <nav className="hidden md:flex items-center gap-1">
-            <a
-              href="#work"
-              className="px-4 py-2 text-[14px] font-medium rounded-[4px] text-white/90 hover:text-white hover:bg-white/10 transition-colors drop-shadow-sm"
-            >
-              Work
-            </a>
-            <a
-              href="#about"
-              className="px-4 py-2 text-[14px] font-medium rounded-[4px] text-white/90 hover:text-white hover:bg-white/10 transition-colors drop-shadow-sm"
-            >
-              About
-            </a>
-            <a
-              href="#skills"
-              className="px-4 py-2 text-[14px] font-medium rounded-[4px] text-white/90 hover:text-white hover:bg-white/10 transition-colors drop-shadow-sm"
-            >
-              Skills
-            </a>
-            <a
-              href="#experience"
-              className="px-4 py-2 text-[14px] font-medium rounded-[4px] text-white/90 hover:text-white hover:bg-white/10 transition-colors drop-shadow-sm"
-            >
-              Experience
-            </a>
-            <a
-              href="#contact"
-              className="px-4 py-2 text-[14px] font-medium rounded-[4px] text-white/90 hover:text-white hover:bg-white/10 transition-colors drop-shadow-sm"
-            >
-              Contact
-            </a>
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="px-4 py-2 text-[14px] font-medium rounded-[4px] text-white/90 hover:text-white hover:bg-white/10 transition-colors drop-shadow-sm"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
           <div className="hidden md:block">
             <a
@@ -108,7 +97,46 @@ export default function Home() {
               Resume ↗
             </a>
           </div>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            className="md:hidden -mr-2.5 inline-flex h-11 w-11 items-center justify-center rounded-[4px] text-white hover:bg-white/10 transition-colors"
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
+
+        {/* Mobile Menu */}
+        {menuOpen && (
+          <nav
+            id="mobile-menu"
+            aria-label="Mobile"
+            className="md:hidden border-t border-white/10 bg-black/90 backdrop-blur-md px-6 py-3"
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="block py-3 text-[16px] font-medium text-white/90 hover:text-white"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="/Rahul%20Chaudhary.pdf"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="block py-3 text-[16px] font-medium text-white/90 hover:text-white"
+            >
+              Resume ↗
+            </a>
+          </nav>
+        )}
       </header>
 
       {/* Hero Section */}
@@ -126,7 +154,7 @@ export default function Home() {
         {/* Top Tagline Text — Remains fixed near top */}
         <div className="relative z-10 pt-6 md:pt-8">
           <span className="text-[18px] md:text-[20px] font-normal text-white/95 tracking-tight drop-shadow-md">
-            0% Time Wasted · Available Oct 2026
+            0% Time Wasted · Available Jan 2027
           </span>
         </div>
 
@@ -252,10 +280,7 @@ export default function Home() {
           className="relative w-full bg-white text-[#171A20] py-28 border-b border-[#EEEEEE]"
         >
           <div className="max-w-[86rem] mx-auto px-6 md:px-10">
-            <span className="text-[14px] font-medium text-[#5C5E62]">
-              Selected Work
-            </span>
-            <h2 className="mt-3 text-[32px] md:text-[48px] leading-[1.1] font-medium text-[#171A20]">
+            <h2 className="text-[32px] md:text-[48px] leading-[1.1] font-medium text-[#171A20]">
               AI Applications & Tooling Pipelines
             </h2>
 
@@ -402,6 +427,22 @@ export default function Home() {
               <ul className="divide-y divide-[#EEEEEE] border-t border-b border-[#EEEEEE]">
                 <li className="grid grid-cols-12 gap-4 md:gap-8 py-7 md:py-8 hover:bg-black/[0.025] transition-colors">
                   <div className="col-span-12 md:col-span-2 text-[14px] font-medium text-[#5C5E62]">
+                    Oct 2026 – Present
+                  </div>
+                  <div className="col-span-12 md:col-span-4">
+                    <div className="text-[18px] md:text-[22px] font-medium leading-[1.2] text-[#171A20]">
+                      AI Security Engineer
+                    </div>
+                    <div className="text-[14px] mt-1 text-[#393C41]">
+                      WaftX
+                    </div>
+                  </div>
+                  <div className="col-span-12 md:col-span-6 text-[14px] leading-[1.6] text-[#393C41]">
+                    Red-teaming LLM agents and AI applications for prompt injection, jailbreaks, and data leakage. Building automated checks that score agent behaviour across multiple models, and recommending guardrails and safer agent designs.
+                  </div>
+                </li>
+                <li className="grid grid-cols-12 gap-4 md:gap-8 py-7 md:py-8 hover:bg-black/[0.025] transition-colors">
+                  <div className="col-span-12 md:col-span-2 text-[14px] font-medium text-[#5C5E62]">
                     2026
                   </div>
                   <div className="col-span-12 md:col-span-4">
@@ -414,6 +455,22 @@ export default function Home() {
                   </div>
                   <div className="col-span-12 md:col-span-6 text-[14px] leading-[1.6] text-[#393C41]">
                     Building LLM orchestration tools, grounding frameworks, and evaluating production workflows using Python and PyTorch.
+                  </div>
+                </li>
+                <li className="grid grid-cols-12 gap-4 md:gap-8 py-7 md:py-8 hover:bg-black/[0.025] transition-colors">
+                  <div className="col-span-12 md:col-span-2 text-[14px] font-medium text-[#5C5E62]">
+                    Nov 2025 – May 2026
+                  </div>
+                  <div className="col-span-12 md:col-span-4">
+                    <div className="text-[18px] md:text-[22px] font-medium leading-[1.2] text-[#171A20]">
+                      Software Engineering Intern
+                    </div>
+                    <div className="text-[14px] mt-1 text-[#393C41]">
+                      Armistech Pvt. Ltd.
+                    </div>
+                  </div>
+                  <div className="col-span-12 md:col-span-6 text-[14px] leading-[1.6] text-[#393C41]">
+                    Built responsive booking system interfaces connected to RESTful APIs. Developed JWT-based login and registration, designed database schemas, and optimized SQL queries.
                   </div>
                 </li>
                 <li className="grid grid-cols-12 gap-4 md:gap-8 py-7 md:py-8 hover:bg-black/[0.025] transition-colors">
@@ -450,7 +507,7 @@ export default function Home() {
               Let's build something quietly excellent.
             </h2>
             <p className="mt-6 text-[15px] md:text-[16px] leading-[1.6] text-[#393C41] max-w-xl">
-              Available for full-time roles starting oct 2026. Open to Fellowships and Internships
+              Available for full-time roles starting Jan 2027. Open to Fellowships and Internships
             </p>
 
             {/* Action Buttons */}
